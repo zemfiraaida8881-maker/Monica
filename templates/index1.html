@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Monica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"> <!-- рукописный шрифт -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"> <!-- иконки -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      background-color: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .banner {
+      width: 92%;
+      height: 950px;
+      background-image: url("/static/banner.jpg");
+      background-size: cover;
+      background-position: center -50px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Monica слева */
+    .logo {
+      position: absolute;
+      top: 30px;
+      left: 40px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 70px;
+      color: #fff;
+    }
+      .tagline {
+      position: absolute;
+      top: 105px; /* немного ниже логотипа */
+      left: 40px;
+      font-size: 20px; /* в 2 раза меньше */
+      letter-spacing: 2px;
+      font-weight: 300;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    /* Контактная часть справа */
+    .contact {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      text-align: right;
+      font-size: 18px;
+    }
+
+    .contact p {
+      margin: 8px 0;
+    }
+
+    /* Иконки */
+    .social {
+      margin-top: 12px;
+    }
+
+    .social a {
+      color: #fff;
+      font-size: 24px;
+      margin-left: 12px;
+      transition: color 0.3s;
+    }
+
+    .social a:hover {
+      color: #FF80AB; /* розовый при наведении */
+    }
+     .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 92%;
+      margin: 60px auto;
+      gap: 40px;
+    }
+      /* Левая часть (тексты) */
+    .text-block {
+      flex: 1;
+      max-width: 55%;
+    }
+
+    .text-block h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 60px;
+      margin: 0 0 15px;
+      color: #fff;
+    }
+
+    .text-block h2 {
+      font-size: 28px;
+      font-weight: 400;
+      margin: 0 0 20px;
+      color: #fff;
+    }
+
+    .text-block p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      color: #ddd;
+    }
+
+    /* Правая часть (фото) */
+    .photo-block {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .photo-block img {
+      width: 100%;
+      max-width: 370px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255, 128, 171, 0.5);
+    }
+.services {
+  width: 92%;
+  margin: 80px auto;
+  text-align: center;
+}
+
+.services h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 60px;
+  margin-bottom: 50px;
+  color: #fff;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.service {
+  background: #111;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(255, 128, 171, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service img {
+  width: 100%;
+  aspect-ratio: 1 / 1;   /* делает фото строго квадратным */
+  object-fit: cover;     /* обрезает лишнее красиво */
+  display: block;
+}
+.service p {
+  font-size: 20px;
+  margin: 15px 0;
+  color: #fff;
+}
+
+.service:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 25px rgba(255, 128, 171, 0.5);
+}
+.advantages {
+  width: 92%;
+  margin: 80px auto;
+  text-align: center;
+}
+
+.advantages h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 50px;
+  margin-bottom: 40px;
+  color: #fff;
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.advantage {
+  background: #111;
+  border-radius: 15px;
+  padding: 30px 20px;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 128, 171, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.advantage i {
+  font-size: 50px;
+  margin-bottom: 20px;
+  color: #FF80AB; /* розовый акцент */
+}
+
+.advantage p {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.advantage:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 25px rgba(255, 128, 171, 0.5);
+}
+.testimonials {
+  width: 92%;
+  margin: 80px auto;
+  text-align: center;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.testimonials h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 48px;
+  margin-bottom: 30px;
+  color: #fff;
+}
+
+/* Сетка отзывов */
+.testimonials-row {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+/* Одиночный отзыв */
+.testimonial {
+  background: rgba(255,255,255,0.03);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  flex: 1 1 calc(33.333% - 16px); /* 3 в ряд с отступами */
+  min-width: 260px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-align: left;
+}
+
+/* Фото */
+.testimonial-photo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(255, 128, 171, 0.12);
+}
+
+/* Текст отзыва */
+.testimonial-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.quote {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0 0 10px;
+  color: #e6e6e6;
+}
+
+.author {
+  font-size: 14px;
+  color: #FF80AB;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Эффект при наведении */
+.testimonial:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 40px rgba(255, 128, 171, 0.12);
+}
+
+/* Адаптив: на узких экранах — стеком сверху вниз */
+@media (max-width: 920px) {
+  .testimonials-row {
+    gap: 18px;
+  }
+  .testimonial {
+    flex: 1 1 100%;
+    align-items: flex-start;
+  }
+  .testimonial-photo {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* Адаптив: очень узкие экраны — уменьшить текст */
+@media (max-width: 420px) {
+  .testimonials h2 {
+    font-size: 36px;
+  }
+  .quote {
+    font-size: 15px;
+  }
+  .testimonial-photo {
+    width: 88px;
+    height: 88px;
+  }
+}
+ .contact-form {
+  width: 92%;
+  max-width: 700px;
+  margin: 80px auto;
+  text-align: center;
+  color: #fff;
+}
+
+.contact-form h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 48px;
+  margin-bottom: 30px;
+  color: #fff;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  outline: none;
+  background: #111;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(255, 128, 171, 0.15);
+  transition: box-shadow 0.2s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  box-shadow: 0 0 15px rgba(255, 128, 171, 0.4);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.contact-form button {
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  background: #FF80AB;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.contact-form button:hover {
+  background: #ff4f8b;
+  transform: translateY(-3px);
+}
+
+/* Правая колонка */
+.contact-info p {
+  font-size: 18px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.contact-info i {
+  color: #FF80AB;
+  margin-right: 10px;
+  font-size: 20px;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+  .contacts {
+    flex-direction: column; /* сверху-вниз */
+    gap: 30px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <div class="logo">Monica</div>
+     <div class="tagline">Beauty Salon</div>
+
+    <div class="contact">
+      <p>г. Ташкент, ул. Мирзо Улугбека, 25</p>
+      <p>+998 (90) 123-45-67</p>
+      <div class="social">
+        <a href="#"><i class="fab fa-telegram"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+ <div class="container">
+    <div class="text-block">
+      <h1>Beauty Salon Monica</h1>
+      <h2>Добро пожаловать в салон красоты Monica</h2>
+      <p>Добро пожаловать в наш салон красоты, где каждый клиент — главный герой нашей истории красоты и ухода.
+         Мы стремимся создать уютную атмосферу, где каждый посетитель может расслабиться, отдохнуть от повседневной
+         суеты и порадовать себя вниманием и заботой наших мастеров.</p>
+      <p>Наша команда — профессионалы, готовые воплотить в жизнь самые смелые идеи наших клиентов.
+         Мы стремимся к совершенству в каждой детали и придаём особое внимание вашим индивидуальным потребностям,
+         помогая им достичь и подчеркнуть свою естественную красоту.
+         Посетите нас и откройте для себя мир красоты и ухода, где каждая — особенная и неповторимая.</p>
+    </div>
+
+    <div class="photo-block">
+      <img src="static/photo.jpg" alt="Фото салона">
+    </div>
+  </div>
+<!-- Блок "Услуги" -->
+<section class="services">
+  <h2>Услуги</h2>
+  <div class="services-grid">
+    <div class="service">
+      <img src="static/photo1.jpg" alt="Прически">
+      <p>Прически</p>
+    </div>
+    <div class="service">
+      <img src="static/photo2.jpg" alt="Массаж лица">
+      <p>Массаж лица</p>
+    </div>
+    <div class="service">
+      <img src="static/photo3.jpg" alt="Макияж и брови">
+      <p>Макияж и брови</p>
+    </div>
+    <div class="service">
+      <img src="static/photo4.jpg" alt="Косметология">
+      <p>Косметология</p>
+    </div>
+    <div class="service">
+      <img src="static/photo5.jpg" alt="Аппаратные процедуры">
+      <p>Аппаратные процедуры</p>
+    </div>
+    <div class="service">
+      <img src="static/photo6.jpg" alt="Маникюр">
+      <p>Маникюр</p>
+    </div>
+  </div>
+</section>
+<!-- Наши преимущества -->
+<section class="advantages">
+  <h2>Наши преимущества</h2>
+  <div class="advantages-grid">
+    <div class="advantage">
+      <i class="fa-solid fa-money-bill-wave"></i>
+      <p>Привлекательная стоимость услуг</p>
+    </div>
+    <div class="advantage">
+      <i class="fa-solid fa-star"></i>
+      <p>Высокий сервис</p>
+    </div>
+    <div class="advantage">
+      <i class="fa-solid fa-user"></i>
+      <p>Опытные мастера</p>
+    </div>
+    <div class="advantage">
+      <i class="fa-solid fa-calendar-check"></i>
+      <p>Гибкий график</p>
+    </div>
+  </div>
+</section>
+<section class="testimonials">
+  <h2>Что говорят о нас</h2>
+
+  <div class="testimonials-row">
+    <article class="testimonial">
+      <img src="static/girl1.jpg" alt="Клиентка 1" class="testimonial-photo">
+      <div class="testimonial-text">
+        <p class="quote">«Давно искала мастера, который понимает меня с полуслова. Здесь я нашла профессионализм, уют и внимание к деталям. Результатом очень довольна!»</p>
+        <p class="author">— Анастасия</p>
+      </div>
+    </article>
+
+    <article class="testimonial">
+      <img src="static/girl2.jpg" alt="Клиентка 2" class="testimonial-photo">
+      <div class="testimonial-text">
+        <p class="quote">«Приятная атмосфера и внимательные мастера. Каждый визит — как маленький праздник. Рекомендую всем, кто ценит качество.»</p>
+        <p class="author">— Мария</p>
+      </div>
+    </article>
+
+    <article class="testimonial">
+      <img src="static/girl3.jpg" alt="Клиентка 3" class="testimonial-photo">
+      <div class="testimonial-text">
+        <p class="quote">«Благодаря команде Monica я наконец-то нашла свой идеальный образ. Всё делается аккуратно и с любовью к клиенту.»</p>
+        <p class="author">— Светлана</p>
+      </div>
+    </article>
+  </div>
+</section>
+<!-- Форма обратной связи -->
+<section class="contact-form">
+  <h2>Свяжитесь с нами</h2>
+  <form>
+    <input type="text" name="name" placeholder="Ваше имя" required>
+    <input type="tel" name="phone" placeholder="Номер телефона" required>
+    <input type="text" name="time" placeholder="Удобное для вас время">
+    <textarea name="message" placeholder="Сообщение"></textarea>
+    <button type="submit">Отправить</button>
+  </form>
+</section>
+ <div class="contact-info">
+    <h2>Наши контакты</h2>
+    <p><i class="fa-solid fa-location-dot"></i> г. Ташкент, Ул. Паркент 170</p>
+    <p><i class="fa-solid fa-phone"></i> +998 55 516 61 61<br>
+       <i class="fa-solid fa-phone"></i> +998 93 505 61 16</p>
+    <p><i class="fa-solid fa-clock"></i> Понедельник – Воскресенье<br>
+       9:00 – 21:00</p>
+  </div>
+</body>
+</html>
+
