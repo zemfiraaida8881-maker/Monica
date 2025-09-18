@@ -5,15 +5,23 @@ body {
       font-family: Arial, sans-serif;
     }
 
-    .banner {
-      width: 92%;
-      height: 950px;
-      background-image: url("/static/banner.jpg");
-      background-size: cover;
-      background-position: center -50px;
-      margin: 0 auto;
-      position: relative;
-    }
+     .banner {
+    width: 92%;
+    height: 1050px; /* фиксируем высоту */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* смещаем контент кверху */
+    margin: 0 auto;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center top; /* сместили вверх */
+}
+.banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;       /* растягиваем, сохраняя пропорции */
+    object-position: center 9%; /* центрируем содержимое */
+}
 
     /* Monica слева */
     .logo {
